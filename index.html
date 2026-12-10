@@ -125,7 +125,7 @@ footer p{max-width:75ch}
 <div class="wrap">
   <header class="bar">
     <a class="brand" href="#top"><svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="66" rx="24" ry="20" fill="#14281f"/><ellipse cx="22" cy="40" rx="9" ry="12" fill="#e8a33d"/><ellipse cx="39" cy="24" rx="9" ry="12" fill="#3a86c8"/><ellipse cx="61" cy="24" rx="9" ry="12" fill="#2f7d55"/><ellipse cx="78" cy="40" rx="9" ry="12" fill="#c4523a"/></svg>Animal Rights Matter</a>
-    <nav><a class="btn small hide-sm" href="#meter">Live meter</a><a class="btn small hide-sm" href="#charities">Charities</a><a class="btn small solid" id="buyTop" href="#token">Buy $ARM</a></nav>
+    <nav><a class="btn small hide-sm" href="#charities">Charities</a><a class="btn small solid" id="buyTop" href="#token">Buy $ARM</a></nav>
   </header>
 
   <main id="top">
@@ -133,8 +133,8 @@ footer p{max-width:75ch}
       <div>
         <p class="date">10 December · International Animal Rights Day</p>
         <h1>Animal Rights Matter.</h1>
-        <p class="lede">Every $ARM creator fee goes to four of the biggest animal charities in the world. Sent automatically, on-chain, as people trade.</p>
-        <div class="ctas"><a class="btn solid" id="buyBtn" href="#token">Buy $ARM</a><a class="btn" href="#meter">See the live meter</a></div>
+        <p class="lede">Every $ARM creator fee goes to four of the biggest animal charities in the world. Sent automatically as people trade.</p>
+        <div class="ctas"><a class="btn solid" id="buyBtn" href="#token">Buy $ARM</a><a class="btn" href="#charities">Where it goes</a></div>
         <div class="ca" id="caRow">Contract address: <code id="caText">Coming at launch</code><button class="btn small" id="copyCa" type="button" hidden>Copy</button></div>
       </div>
       <div class="paw" aria-label="A paw print. Each toe is one charity getting 25%: ASPCA, Best Friends, WWF and IFAW.">
@@ -144,36 +144,10 @@ footer p{max-width:75ch}
           <g class="toe"><a href="#c-wwf"><ellipse cx="322" cy="100" rx="64" ry="82" fill="#2f7d55" transform="rotate(8 322 100)"/><text x="322" y="96" font-size="28">WWF</text><text x="322" y="128" font-size="22">25%</text></a></g>
           <g class="toe"><a href="#c-ifaw"><ellipse cx="428" cy="210" rx="62" ry="78" fill="#c4523a" transform="rotate(24 428 210)"/><text x="428" y="200" font-size="26">IFAW</text><text x="428" y="232" font-size="22">25%</text></a></g>
           <g class="pad"><path d="M260 250c-70 0-150 70-150 150 0 55 40 88 88 88 27 0 43-14 62-14s35 14 62 14c48 0 88-33 88-88 0-80-80-150-150-150z" fill="#14281f"/>
-            <text x="260" y="350" font-size="20" fill="#b9c8bd" font-family="Figtree">raised so far</text>
-            <text x="260" y="402" font-size="52" font-weight="800" id="padNum">$0</text>
-            <text x="260" y="434" font-size="17" fill="#b9c8bd" font-family="Figtree" id="padSub">live once we launch</text></g>
+            <text x="260" y="398" font-size="58" font-weight="800">$ARM</text></g>
         </svg>
       </div>
     </div>
-
-    <section id="meter">
-      <h2>Live meter</h2>
-      <p class="intro">Counted straight from the Solana blockchain. Every donation below links to its transaction, so you can check it yourself.</p>
-      <div class="meter">
-        <div class="total">
-          <div class="num" id="raised">$0</div>
-          <div class="sub" id="raisedSub">sent to animal charities</div>
-          <div class="bar2"><i id="fill"></i></div>
-          <div class="goalrow"><span id="pct">0% of goal</span><span id="goal">Goal $25,000</span></div>
-          <div class="split">
-            <div><span class="dot" style="background:#e8a33d"></span>ASPCA<b id="s0">$0</b></div>
-            <div><span class="dot" style="background:#3a86c8"></span>Best Friends<b id="s1">$0</b></div>
-            <div><span class="dot" style="background:#2f7d55"></span>WWF<b id="s2">$0</b></div>
-            <div><span class="dot" style="background:#c4523a"></span>IFAW<b id="s3">$0</b></div>
-          </div>
-        </div>
-        <div class="feed">
-          <h3>Latest donations</h3>
-          <ul id="feed"><li class="empty">Donations show up here as soon as people start trading $ARM.</li></ul>
-          <div class="updated" id="updated"></div>
-        </div>
-      </div>
-    </section>
 
     <section id="charities">
       <h2>Where it goes</h2>
@@ -233,51 +207,6 @@ if (C.CA) {
   $("links").innerHTML = `<a class="btn solid" href="${pump}" target="_blank" rel="noopener">Buy on pump.fun</a><a class="btn" href="https://dexscreener.com/solana/${C.CA}" target="_blank" rel="noopener">Chart</a>` + (C.X_URL ? `<a class="btn" href="${C.X_URL}" target="_blank" rel="noopener">X</a>` : "");
 } else if (C.X_URL) { $("links").innerHTML = `<a class="btn" href="${C.X_URL}" target="_blank" rel="noopener">Follow on X</a>`; }
 
-// meter
-let meterData = null, raised = +C.RAISED_USD || 0;
-function paint() {
-  const goal = +C.GOAL_USD || 25000, p = Math.min(100, raised / goal * 100);
-  $("raised").textContent = usd(raised); $("padNum").textContent = usd(raised);
-  $("fill").style.width = p + "%"; $("pct").textContent = (p < 1 && raised > 0 ? "<1" : Math.floor(p)) + "% of goal"; $("goal").textContent = "Goal " + usd(goal);
-  for (let i = 0; i < 4; i++) $("s" + i).textContent = usd(raised / 4);
-  const live = meterData || DEMO !== null || C.FEE_RECIPIENT;
-  $("padSub").textContent = live ? (meterData && meterData.count ? meterData.count + " donations" : "live") : "live once we launch";
-  if (meterData) $("raisedSub").textContent = `sent to animal charities · ${(+meterData.totalSol || 0).toFixed(2)} SOL`;
-}
-function paintFeed() {
-  const d = (meterData && meterData.donations || []).slice().reverse().slice(0, 8);
-  if (d.length) $("feed").innerHTML = d.map((x) => `<li><span>${usd(+x.usd || 0)} · ${(+x.sol).toFixed(3)} SOL</span><span>${ago(x.time)} · ${String(x.sig).startsWith("demo") ? "tx" : `<a href="https://solscan.io/tx/${x.sig}" target="_blank" rel="noopener">tx</a>`}</span></li>`).join("");
-  if (meterData && meterData.updated) $("updated").textContent = "Updated " + ago(meterData.updated);
-}
-async function loadMeter() {
-  if (DEMO !== null) {
-    if (!meterData) { const now = Date.now() / 1000; const parts = [.07, .19, .05, .31, .11, .27]; meterData = { donations: parts.map((q, i) => ({ time: now - (6 - i) * 1700, sol: DEMO * q / 140, usd: DEMO * q, sig: "demo" + i })), totalSol: DEMO / 140, totalUsd: DEMO, count: 6, updated: now }; }
-    raised = DEMO; paint(); paintFeed(); return;
-  }
-  if (!C.DATA_URL) { paint(); return; }
-  try { const r = await fetch(C.DATA_URL + "?t=" + Math.floor(Date.now() / 60000), { cache: "no-store" }); if (!r.ok) return; const m = await r.json();
-    if (!(meterData && +meterData.totalUsd > +m.totalUsd)) { meterData = m; raised = +m.totalUsd || 0; } paint(); paintFeed(); liveCheck(); } catch {}
-}
-// 30-second on-chain check between meter updates
-const RPCU = "https://solana-rpc.publicnode.com", seen = new Set(); let busy = false;
-async function rpc(m, p) { const r = await fetch(RPCU, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: m, params: p }) }); const j = await r.json(); if (j.error) throw 0; return j.result; }
-async function liveCheck() {
-  if (DEMO !== null || !meterData || !C.FEE_RECIPIENT || busy || document.hidden) return; busy = true;
-  try {
-    (meterData.donations || []).forEach((d) => seen.add(d.sig));
-    const opt = { limit: 50 }; if (meterData.lastSig) opt.until = meterData.lastSig;
-    const sigs = ((await rpc("getSignaturesForAddress", [C.FEE_RECIPIENT, opt])) || []).filter((s) => !s.err && !seen.has(s.signature)).reverse(); let ch = false;
-    for (const s of sigs) { seen.add(s.signature); const tx = await rpc("getTransaction", [s.signature, { maxSupportedTransactionVersion: 0, encoding: "json" }]); if (!tx || !(tx.meta.logMessages || []).some((l) => l.includes("DistributeCreatorFees"))) continue;
-      const keys = [...tx.transaction.message.accountKeys, ...(tx.meta.loadedAddresses?.writable || []), ...(tx.meta.loadedAddresses?.readonly || [])]; let sol = 0;
-      if (C.DONATION_ACCT) { const i = keys.indexOf(C.DONATION_ACCT); if (i < 0) continue; sol = (tx.meta.postBalances[i] - tx.meta.preBalances[i]) / 1e9; }
-      else { const W = "So11111111111111111111111111111111111111112", pre = new Map((tx.meta.preTokenBalances || []).filter((b) => b.mint === W).map((b) => [b.accountIndex, +b.uiTokenAmount.amount])); for (const b of tx.meta.postTokenBalances || []) { if (b.mint !== W) continue; const d = +b.uiTokenAmount.amount - (pre.get(b.accountIndex) || 0); if (d > 0) sol += d / 1e9; } }
-      if (sol <= 0) continue; const u = sol * (meterData.solPrice || 0);
-      meterData.donations.push({ time: s.blockTime, sol, usd: u, sig: s.signature }); meterData.totalSol = +meterData.totalSol + sol; meterData.totalUsd = +meterData.totalUsd + u; meterData.count = (meterData.count || 0) + 1; ch = true; }
-    if (sigs.length) meterData.lastSig = sigs[sigs.length - 1].signature; meterData.updated = Math.floor(Date.now() / 1000);
-    if (ch) { raised = +meterData.totalUsd; paint(); } paintFeed();
-  } catch {} finally { busy = false; }
-}
-loadMeter(); setInterval(loadMeter, 60000); setInterval(liveCheck, 30000); setInterval(paintFeed, 30000);
 </script>
 </body>
 </html>
