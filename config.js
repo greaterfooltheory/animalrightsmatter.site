@@ -1,6 +1,6 @@
 // Animal Rights Matter site settings. Claude fills in CA + FEE_RECIPIENT at launch.
 window.ARM_CONFIG = {
-  CA: "2MY4BtWJTa31FxrhA5G7wm6dyAM99kxxFid5bsAjpump",
+  CA: "rPWKqw4gMsLyK2YPa2zxXrERstrFG9KEafER94qpump",
   TICKER: "$ARM",
   X_URL: "https://x.com/animalrightspf",
   GOAL_USD: 25000,
